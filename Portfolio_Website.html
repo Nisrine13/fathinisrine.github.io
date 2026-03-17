@@ -25,8 +25,8 @@ body{
   overflow-x:hidden;
 }
 
-/* 🌌 Animated stars */
-/* 🌌 REAL STARRY BACKGROUND */
+/* Animated stars */
+/* REAL STARRY BACKGROUND */
 body {
   position: relative;
   background: #020617;
@@ -45,7 +45,7 @@ body::after {
   pointer-events: none;
 }
 
-/* ⭐ tiny stars */
+/*  tiny stars */
 body::before {
   background-image:
     radial-gradient(1px 1px at 20% 30%, white, transparent),
@@ -59,7 +59,7 @@ body::before {
   animation: moveStars 100s linear infinite;
 }
 
-/* ✨ bigger glowing stars */
+/*  bigger glowing stars */
 body::after {
   background-image:
     radial-gradient(2px 2px at 25% 40%, #fff, transparent),
@@ -72,13 +72,13 @@ body::after {
   animation: twinkle 4s ease-in-out infinite alternate;
 }
 
-/* 🌠 slow movement */
+/* slow movement */
 @keyframes moveStars {
   from { transform: translate(0,0); }
   to { transform: translate(-200px, -200px); }
 }
 
-/* ✨ twinkle effect */
+/*  twinkle effect */
 @keyframes twinkle {
   0% { opacity: 0.3; }
   100% { opacity: 0.8; }
@@ -142,7 +142,7 @@ nav a:hover{color:var(--accent)}
   font-size:.8rem;
 }
 
-/* 🌕 ORBIT */
+/*  ORBIT */
 .section{
   padding:8rem 2rem;
   text-align:center;
@@ -212,7 +212,7 @@ nav a:hover{color:var(--accent)}
   overflow: hidden;
 }
 
-/* ✨ Glow layer */
+/* Glow layer */
 .card::before {
   content: "";
   position: absolute;
@@ -223,7 +223,7 @@ nav a:hover{color:var(--accent)}
   transition: 0.4s;
 }
 
-/* 🌟 Hover effect */
+/* Hover effect */
 .card:hover {
   transform: translateY(-12px) scale(1.02);
   border: 1px solid var(--accent);
