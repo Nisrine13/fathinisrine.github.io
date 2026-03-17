@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nisrine Fathi · Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#020617;
+  --accent:#C6A88D;
+  --text:#F9FAFB;
+  --text-dim:#9CA3AF;
+}
+
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* 🌌 Animated stars */
+/* 🌌 REAL STARRY BACKGROUND */
+body {
+  position: relative;
+  background: #020617;
+  overflow-x: hidden;
+}
+
+/* Layer 1: small stars */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  width: 200%;
+  height: 200%;
+  top: -50%;
+  left: -50%;
+  pointer-events: none;
+}
+
+/* ⭐ tiny stars */
+body::before {
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, white, transparent),
+    radial-gradient(1px 1px at 70% 80%, white, transparent),
+    radial-gradient(1px 1px at 40% 60%, white, transparent),
+    radial-gradient(1px 1px at 90% 20%, white, transparent),
+    radial-gradient(1px 1px at 10% 90%, white, transparent);
+  background-repeat: repeat;
+  background-size: 300px 300px;
+  opacity: 0.4;
+  animation: moveStars 100s linear infinite;
+}
+
+/* ✨ bigger glowing stars */
+body::after {
+  background-image:
+    radial-gradient(2px 2px at 25% 40%, #fff, transparent),
+    radial-gradient(2px 2px at 60% 70%, #C6A88D, transparent),
+    radial-gradient(2px 2px at 80% 10%, #fff, transparent),
+    radial-gradient(2px 2px at 30% 80%, #C6A88D, transparent);
+  background-repeat: repeat;
+  background-size: 500px 500px;
+  opacity: 0.6;
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+/* 🌠 slow movement */
+@keyframes moveStars {
+  from { transform: translate(0,0); }
+  to { transform: translate(-200px, -200px); }
+}
+
+/* ✨ twinkle effect */
+@keyframes twinkle {
+  0% { opacity: 0.3; }
+  100% { opacity: 0.8; }
+}
+@keyframes stars{
+  from{transform:translate(0,0)}
+  to{transform:translate(-300px,-300px)}
+}
+
+/* HEADER */
+header{
+  position:fixed;
+  width:100%;
+  top:0;
+  backdrop-filter:blur(10px);
+  background:rgba(0,0,0,0.3);
+  border-bottom:1px solid rgba(255,255,255,.05);
+  z-index:1000;
+}
+.nav{
+  display:flex;
+  justify-content:space-between;
+  padding:1.5rem 2rem;
+}
+.logo{
+  font-family:'Space Grotesk';
+  letter-spacing:4px;
+  color:var(--accent);
+}
+nav a{
+  margin-left:2rem;
+  text-decoration:none;
+  color:var(--text-dim);
+  transition:.3s;
+}
+nav a:hover{color:var(--accent)}
+
+/* HERO */
+.hero{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  padding:0 2rem;
+}
+.hero-name{
+  font-size:clamp(3rem,7vw,6rem);
+  background:linear-gradient(to bottom,white,var(--accent));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.hero-sub{
+  color:var(--accent);
+  letter-spacing:5px;
+  margin-bottom:1rem;
+}
+.hero-tags span{
+  border:1px solid rgba(255,255,255,.1);
+  padding:.5rem 1rem;
+  border-radius:50px;
+  margin-right:10px;
+  font-size:.8rem;
+}
+
+/* 🌕 ORBIT */
+.section{
+  padding:8rem 2rem;
+  text-align:center;
+}
+.title{
+  color:var(--accent);
+  letter-spacing:5px;
+  margin-bottom:4rem;
+}
+
+.orbit{
+  position:relative;
+  width:200px;
+  height:200px;
+  margin:100px auto;
+  border-radius:50%;
+  background:radial-gradient(circle,var(--accent),transparent);
+  box-shadow:0 0 40px rgba(198,168,141,.4);
+  animation:float 5s ease-in-out infinite;
+}
+@keyframes float{
+  50%{transform:translateY(-15px)}
+}
+
+/* orbit rotation */
+.orbit-container{
+  position:relative;
+  width:400px;
+  height:400px;
+  margin:auto;
+  animation:rotate 20s linear infinite;
+}
+@keyframes rotate{
+  from{transform:rotate(0)}
+  to{transform:rotate(360deg)}
+}
+
+.item{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform-origin:-150px;
+  background:rgba(255,255,255,.05);
+  padding:.6rem 1.2rem;
+  border-radius:50px;
+  font-size:.8rem;
+}
+
+/* SKILLS */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:2rem;
+}
+.card{
+  background:rgba(255,255,255,.03);
+  padding:2rem;
+  border-radius:20px;
+  transition:.3s;
+}
+.card {
+  background: rgba(255,255,255,0.03);
+  padding: 2rem;
+  border-radius: 20px;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ✨ Glow layer */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: radial-gradient(circle at 50% 50%, rgba(198,168,141,0.15), transparent 70%);
+  opacity: 0;
+  transition: 0.4s;
+}
+
+/* 🌟 Hover effect */
+.card:hover {
+  transform: translateY(-12px) scale(1.02);
+  border: 1px solid var(--accent);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.4),
+    0 0 25px rgba(198,168,141,0.25);
+}
+
+/* activate glow */
+.card:hover::before {
+  opacity: 1;
+}
+.card h3{
+  color:var(--accent);
+  margin-bottom:1rem;
+}
+.card li{
+  list-style:none;
+  margin:.5rem 0;
+  color:var(--text-dim);
+}
+
+/* CONTACT */
+.contact{
+  border:1px solid var(--accent);
+  padding:3rem;
+  border-radius:25px;
+}
+.contact a{
+  display:block;
+  margin:1rem 0;
+  color:var(--text);
+  text-decoration:none;
+}
+.contact a:hover{color:var(--accent)}
+
+footer{
+  text-align:center;
+  padding:3rem;
+  font-size:.7rem;
+  color:var(--text-dim);
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  nav{display:none}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">NISRINE FATHI</div>
+    <nav>
+      <a href="#home">Accueil</a>
+      <a href="#about">Parcours</a>
+      <a href="#skills">Compétences</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div>
+    <div class="hero-sub">INGÉNIEURE GÉNIE LOGICIEL</div>
+    <h1 class="hero-name">Nisrine Fathi</h1>
+    <div class="hero-tags">
+      <span>JAVA</span>
+      <span>PYTHON</span>
+      <span>FLUTTER</span>
+      <span>DEVOPS</span>
+    </div>
+  </div>
+</section>
+
+<!-- ORBIT -->
+<section class="section" id="about">
+  <div class="title">MON PARCOURS</div>
+
+  <div class="orbit-container">
+    <div class="orbit"></div>
+
+    <div class="item" style="transform:rotate(0deg) translateX(150px)">ENSIAS 2025</div>
+    <div class="item" style="transform:rotate(90deg) translateX(150px)">Licence SMI</div>
+    <div class="item" style="transform:rotate(180deg) translateX(150px)">DEUG</div>
+    <div class="item" style="transform:rotate(270deg) translateX(150px)">Anglais</div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="skills">
+  <div class="title">COMPÉTENCES</div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>LANGAGES</h3>
+      <ul>
+        <li>Java</li>
+        <li>Python</li>
+        <li>C/C++</li>
+        <li>HTML / CSS / PHP / JS</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>TECH</h3>
+      <ul>
+        <li>Git / GitHub</li>
+        <li>Docker</li>
+        <li>Linux</li>
+        <li>MySQL</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>SOFT SKILLS</h3>
+      <ul>
+        <li>Agile</li>
+        <li>Teamwork</li>
+        <li>Problem Solving</li>
+        <li>Organisation</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="contact">
+    <div class="title">CONTACT</div>
+
+    <a href="mailto:fathinisrine18072004@gmail.com">fathinisrine18072004@gmail.com</a>
+    <a>+212 6 26 86 54 44</a>
+    <p>Rabat · Maroc</p>
+
+    <a href="https://github.com/Nisrine13">GitHub</a>
+    <a href="https://www.linkedin.com/in/nisrine-fathi-19a077352?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app">LinkedIn</a>
+  </div>
+</section>
+
+<footer>
+  NISRINE FATHI · 2026
+</footer>
+
+<script>
+// smooth scroll
+document.querySelectorAll("a[href^='#']").forEach(link=>{
+  link.addEventListener("click",e=>{
+    e.preventDefault();
+    document.querySelector(link.getAttribute("href"))
+      .scrollIntoView({behavior:"smooth"});
+  });
+});
+</script>
+
+</body>
+</html>
